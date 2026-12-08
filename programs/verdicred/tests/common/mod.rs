@@ -2,7 +2,7 @@
 
 use anchor_lang::{
     prelude::Pubkey, solana_program::bpf_loader_upgradeable, system_program, InstructionData,
-    ToAccountMetas,
+    ToAccountMetas, AccountDeserialize,
 };
 use litesvm::{
     types::{FailedTransactionMetadata, TransactionMetadata},
@@ -92,4 +92,51 @@ impl Env {
             data: verdicred::instruction::InitializeRegistry {}.data(),
         }
     }
+
+    pub fn attester_pda(&self, wallet: &Pubkey) -> Pubkey {
+        Pubkey::find_program_address(&[ATTESTER_SEED, wallet.as_ref()], &self.program_id).0
+    }
+
+    pub fn account<T: AccountDeserialize>(&self, key: &Pubkey) -> T {
+        let acc = self.svm.get_account(key).expect("account missing");
+        T::try_deserialize(&mut acc.data.as_slice()).unwrap()
+    }
+
+    pub fn ix_authorize(&self, signer: &Pubkey, wallet: &Pubkey) -> Instruction {
+        Instruction {
+            program_id: self.program_id,
+            accounts: verdicred::accounts::AuthorizeAttester {
+                admin: *signer,
+                config: self.config_pda(),
+                attester: self.attester_pda(wallet),
+                system_program: system_program::ID,
+            }
+            .to_account_metas(None),
+            data: verdicred::instruction::AuthorizeAttester { wallet: *wallet }.data(),
+        }
+    }
+
+    pub fn ix_revoke(&self, signer: &Pubkey, wallet: &Pubkey) -> Instruction {
+        Instruction {
+            program_id: self.program_id,
+            accounts: verdicred::accounts::RevokeAttester {
+                admin: *signer,
+                config: self.config_pda(),
+                attester: self.attester_pda(wallet),
+            }
+            .to_account_metas(None),
+            data: verdicred::instruction::RevokeAttester {}.data(),
+        }
+    }
+
  }
+
+pub fn expect_error<T: std::fmt::Debug>(res: Result<T, FailedTransactionMetadata>, code: &str) {
+    let failed = res.expect_err("transaction should have failed");
+    let needle = format!("Error Code: {code}");
+    assert!(
+        failed.meta.logs.iter().any(|l| l.contains(&needle)),
+        "expected {code}, logs: {:#?}",
+        failed.meta.logs
+    );
+}
