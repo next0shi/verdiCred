@@ -9,7 +9,7 @@ fn req_40_non_authority_cannot_initialize() {
     let intruder = Keypair::new();
     env.fund(&intruder);
     let ix = env.ix_initialize(&intruder.pubkey());
-    assert!(env.send(&[ix], &[&intruder]).is_err());
+    expect_error(env.send(&[ix], &[&intruder]), "NotUpgradeAuthority");
     assert!(env.svm.get_account(&env.config_pda()).is_none());
 }
 

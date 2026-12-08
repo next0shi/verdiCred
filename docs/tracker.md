@@ -2,10 +2,10 @@
 
 | REQ    | Day | IX    | Test function                                                                   | Status  |
 | ------ | --- | ----- | ------------------------------------------------------------------------------- | ------- |
-| REQ-01 | 2   | IX-02 |                                                                                 | todo    |
-| REQ-02 | 2   | IX-02 |                                                                                 | todo    |
-| REQ-03 | 2   | IX-03 |                                                                                 | todo    |
-| REQ-04 | 2   | IX-03 |                                                                                 | todo    |
+| REQ-01 | 2   | IX-02 | req_01_non_admin_cannot_authorize                                               | done    |
+| REQ-02 | 2   | IX-02 | req_02_admin_authorizes_attester                                                | done    |
+| REQ-03 | 2   | IX-03 | req_03_non_admin_cannot_revoke                                                  | done    |
+| REQ-04 | 2   | IX-03 | req_04_admin_revokes_attester                                                   | done    |
 | REQ-05 | 3   | IX-04 |                                                                                 | todo    |
 | REQ-06 | 3   | IX-04 |                                                                                 | todo    |
 | REQ-07 | 3   | IX-05 |                                                                                 | todo    |
@@ -42,10 +42,10 @@
 | REQ-38 | 6   | IX-08 |                                                                                 | todo    |
 | REQ-39 | 6   | IX-07 |                                                                                 | todo    |
 | REQ-40 | 1   | IX-01 | req_40_non_authority_cannot_initialize, req_40_upgrade_authority_can_initialize | done    |
-| REQ-41 | 2   | IX-01 |                                                                                 | todo    |
-| REQ-42 | 2   | IX-01 |                                                                                 | todo    |
-| REQ-43 | 2   | IX-02 |                                                                                 | todo    |
-| REQ-44 | 2   | IX-03 |                                                                                 | todo    |
+| REQ-41 | 2   | IX-01 | req_41_initialize_records_admin                                                 | done    |
+| REQ-42 | 2   | IX-01 | req_42_second_initialize_refused                                                | done    |
+| REQ-43 | 2   | IX-02 | req_43_cannot_authorize_a_revoked_wallet_again                                  | done    |
+| REQ-44 | 2   | IX-03 | req_44_cannot_revoke_an_unauthorized_wallet                                     | done    |
 | REQ-45 | 7   | IX-09 |                                                                                 | todo    |
 | REQ-46 | 4   | IX-06 |                                                                                 | todo    |
 | REQ-47 | 5   | IX-07 |                                                                                 | todo    |
