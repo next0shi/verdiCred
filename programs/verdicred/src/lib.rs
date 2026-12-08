@@ -19,4 +19,13 @@ pub mod verdicred {
     pub fn initialize_registry(ctx: Context<InitializeRegistry>) -> Result<()> {
         instructions::initialize_registry_handler(ctx)
     }
+
+    pub fn authorize_attester(ctx: Context<AuthorizeAttester>, wallet: Pubkey) -> Result<()> {
+        instructions::authorize_attester_handler(ctx, wallet)
+    }
+
+    pub fn revoke_attester(ctx: Context<RevokeAttester>) -> Result<()> {
+        instructions::revoke_attester_handler(ctx)
+    }
+
 }
