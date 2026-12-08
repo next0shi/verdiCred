@@ -1,10 +1,10 @@
 use anchor_lang::prelude::*;
 
-#[constant]
-pub const COUNTER_SEED: &[u8] = b"counter";
+pub const CONFIG_SEED: &[u8] = b"config";
+pub const ATTESTER_SEED: &[u8] = b"attester";
+pub const PROJECT_SEED: &[u8] = b"project";
+pub const PERIOD_SEED: &[u8] = b"period";
+pub const CREDIT_MINT_SEED: &[u8] = b"credit_mint";
+pub const RETIREMENT_SEED: &[u8] = b"retirement";
 
-#[constant]
-pub const HELLO_WORLD_LAMPORTS: u64 = 1;
-
-#[constant]
-pub const MAX_COUNT: u64 = 10;
+pub const MAX_CID_LEN: usize = 64;
