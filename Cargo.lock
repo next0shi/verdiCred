@@ -4817,6 +4817,8 @@ dependencies = [
  "litesvm-token",
  "rand 0.10.4",
  "rand_chacha 0.10.0",
+ "solana-clock 3.2.1",
+ "solana-instruction 3.5.1",
  "solana-keypair",
  "solana-message",
  "solana-signer",
