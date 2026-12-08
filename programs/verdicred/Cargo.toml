@@ -26,14 +26,15 @@ anchor-spl = "1.2.2"
 
 [dev-dependencies]
 # Cargo.lock pins LiteSVM's Rust-1.89-compatible dependency graph.
-litesvm = "0.17.0"
+litesvm = "0.18.2"
 solana-message = "4"
 solana-transaction = "4"
 solana-signer = "3"
 solana-keypair = "3"
-litesvm-loader = "0.17.0"
+litesvm-loader = "0.18.2"
 rand = "0.10.4"
 rand_chacha = "0.10.0"
+litesvm-token = { version = "0.18.2", features = ["token-2022"] }
 
 
 [lints.rust]
