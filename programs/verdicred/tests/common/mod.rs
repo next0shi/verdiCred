@@ -1,14 +1,18 @@
 #![allow(dead_code)]
 
-use anchor_lang::{
-    prelude::Pubkey, solana_program::bpf_loader_upgradeable, system_program, InstructionData,
-    ToAccountMetas, AccountDeserialize,
-};
+pub mod admin;
+pub mod evidence;
+pub mod issuance;
+pub mod project;
+pub mod seed;
+
+use anchor_lang::{prelude::Pubkey, AccountDeserialize, AccountSerialize, Space};
 use litesvm::{
     types::{FailedTransactionMetadata, TransactionMetadata},
     LiteSVM,
 };
 use litesvm_loader::deploy_upgradeable_program;
+use solana_account::Account;
 use solana_clock::Clock;
 use solana_instruction::Instruction;
 use solana_keypair::{read_keypair_file, Keypair};
@@ -18,15 +22,13 @@ use std::path::PathBuf;
 use verdicred::constants::*;
 
 pub const BASE_TIME: i64 = 1_700_000_000;
+pub type SendResult = Result<TransactionMetadata, FailedTransactionMetadata>;
 
 pub struct Env {
     pub svm: LiteSVM,
     pub admin: Keypair, // payer, deployer and upgrade authority
     pub program_id: Pubkey,
 }
-
-
-type SendResult = Result<TransactionMetadata, FailedTransactionMetadata>;
 
 impl Env {
     pub fn new() -> Self {
@@ -74,62 +76,25 @@ impl Env {
         Pubkey::find_program_address(&[CONFIG_SEED], &self.program_id).0
     }
 
-    pub fn program_data(&self) -> Pubkey {
-        Pubkey::find_program_address(&[self.program_id.as_ref()], &bpf_loader_upgradeable::id()).0
-    }
-
-    pub fn ix_initialize(&self, signer: &Pubkey) -> Instruction {
-        Instruction {
-            program_id: self.program_id,
-            accounts: verdicred::accounts::InitializeRegistry {
-                admin: *signer,
-                config: self.config_pda(),
-                program: self.program_id,
-                program_data: self.program_data(),
-                system_program: system_program::ID,
-            }
-            .to_account_metas(None),
-            data: verdicred::instruction::InitializeRegistry {}.data(),
-        }
-    }
-
-    pub fn attester_pda(&self, wallet: &Pubkey) -> Pubkey {
-        Pubkey::find_program_address(&[ATTESTER_SEED, wallet.as_ref()], &self.program_id).0
-    }
-
     pub fn account<T: AccountDeserialize>(&self, key: &Pubkey) -> T {
         let acc = self.svm.get_account(key).expect("account missing");
         T::try_deserialize(&mut acc.data.as_slice()).unwrap()
     }
 
-    pub fn ix_authorize(&self, signer: &Pubkey, wallet: &Pubkey) -> Instruction {
-        Instruction {
-            program_id: self.program_id,
-            accounts: verdicred::accounts::AuthorizeAttester {
-                admin: *signer,
-                config: self.config_pda(),
-                attester: self.attester_pda(wallet),
-                system_program: system_program::ID,
-            }
-            .to_account_metas(None),
-            data: verdicred::instruction::AuthorizeAttester { wallet: *wallet }.data(),
-        }
+    /// Writes an Anchor account straight into LiteSVM, padded to its full size.
+    pub fn put_account<T: AccountSerialize + Space>(&mut self, key: &Pubkey, value: &T) {
+        let mut data = Vec::new();
+        value.try_serialize(&mut data).unwrap();
+        data.resize(8 + T::INIT_SPACE, 0);
+        let lamports = self.svm.minimum_balance_for_rent_exemption(data.len());
+        self.svm
+            .set_account(
+                *key,
+                Account { lamports, data, owner: self.program_id, executable: false, rent_epoch: 0 },
+            )
+            .unwrap();
     }
-
-    pub fn ix_revoke(&self, signer: &Pubkey, wallet: &Pubkey) -> Instruction {
-        Instruction {
-            program_id: self.program_id,
-            accounts: verdicred::accounts::RevokeAttester {
-                admin: *signer,
-                config: self.config_pda(),
-                attester: self.attester_pda(wallet),
-            }
-            .to_account_metas(None),
-            data: verdicred::instruction::RevokeAttester {}.data(),
-        }
-    }
-
- }
+}
 
 pub fn expect_error<T: std::fmt::Debug>(res: Result<T, FailedTransactionMetadata>, code: &str) {
     let failed = res.expect_err("transaction should have failed");
