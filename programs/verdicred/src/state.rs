@@ -27,7 +27,7 @@ pub struct Project {
     pub bump: u8,
 }
 
-#[derive(AnchorSerialize, AnchorDeserialize, Clone, Copy, PartialEq, Eq, InitSpace)]
+#[derive(AnchorSerialize, AnchorDeserialize, Clone, Copy, PartialEq, Eq, Debug, InitSpace)]
 pub enum PeriodStatus {
     AwaitingEvidence,
     AwaitingAttestation,
