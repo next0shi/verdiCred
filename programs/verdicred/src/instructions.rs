@@ -1,7 +1,21 @@
+pub mod assign_attester;
+pub mod attest_period;
 pub mod authorize_attester;
+pub mod commit_evidence;
 pub mod initialize_registry;
+pub mod issue_credits;
+pub mod register_period;
+pub mod register_project;
+pub mod retire_credits;
 pub mod revoke_attester;
 
+pub use assign_attester::*;
+pub use attest_period::*;
 pub use authorize_attester::*;
+pub use commit_evidence::*;
 pub use initialize_registry::*;
+pub use issue_credits::*;
+pub use register_period::*;
+pub use register_project::*;
+pub use retire_credits::*;
 pub use revoke_attester::*;
