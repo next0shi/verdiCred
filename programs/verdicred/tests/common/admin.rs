@@ -30,4 +30,32 @@ impl Env {
             data: verdicred::instruction::InitializeRegistry {}.data(),
         }
     }
+
+    pub fn ix_authorize(&self, signer: &Pubkey, wallet: &Pubkey) -> Instruction {
+        Instruction {
+            program_id: self.program_id,
+            accounts: verdicred::accounts::AuthorizeAttester {
+                admin: *signer,
+                config: self.config_pda(),
+                attester: self.attester_pda(wallet),
+                system_program: system_program::ID,
+            }
+            .to_account_metas(None),
+            data: verdicred::instruction::AuthorizeAttester { wallet: *wallet }.data(),
+        }
+    }
+
+    pub fn ix_revoke(&self, signer: &Pubkey, wallet: &Pubkey) -> Instruction {
+        Instruction {
+            program_id: self.program_id,
+            accounts: verdicred::accounts::RevokeAttester {
+                admin: *signer,
+                config: self.config_pda(),
+                attester: self.attester_pda(wallet),
+            }
+            .to_account_metas(None),
+            data: verdicred::instruction::RevokeAttester {}.data(),
+        }
+    }
+
 }
