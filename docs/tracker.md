@@ -1,64 +1,64 @@
 # Requirement to test tracker
 
-| REQ    | Day | IX    | Test function                                                                   | Status  |
-| ------ | --- | ----- | ------------------------------------------------------------------------------- | ------- |
-| REQ-01 | 2   | IX-02 | req_01_non_admin_cannot_authorize                                               | done    |
-| REQ-02 | 2   | IX-02 | req_02_admin_authorizes_attester                                                | done    |
-| REQ-03 | 2   | IX-03 | req_03_non_admin_cannot_revoke                                                  | done    |
-| REQ-04 | 2   | IX-03 | req_04_admin_revokes_attester                                                   | done    |
-| REQ-05 | 3   | IX-04 |                                                                                 | todo    |
-| REQ-06 | 3   | IX-04 |                                                                                 | todo    |
-| REQ-07 | 3   | IX-05 |                                                                                 | todo    |
-| REQ-08 | 3   | IX-05 |                                                                                 | todo    |
-| REQ-09 | 3   | IX-05 |                                                                                 | todo    |
-| REQ-10 | 3   | IX-05 |                                                                                 | todo    |
-| REQ-11 | 4   | IX-06 |                                                                                 | todo    |
-| REQ-12 | 4   | IX-06 |                                                                                 | todo    |
-| REQ-13 | 4   | IX-06 |                                                                                 | todo    |
-| REQ-14 | 4   | IX-06 |                                                                                 | todo    |
-| REQ-15 | 4   | IX-06 |                                                                                 | todo    |
-| REQ-16 | 4   | IX-06 |                                                                                 | todo    |
-| REQ-17 | 5   | IX-06 |                                                                                 | todo    |
-| REQ-18 | 5   | IX-07 |                                                                                 | todo    |
-| REQ-19 | -   | -     | retired, replaced by REQ-55                                                     | retired |
-| REQ-20 | 5   | IX-07 |                                                                                 | todo    |
-| REQ-21 | 5   | IX-07 |                                                                                 | todo    |
-| REQ-22 | 5   | IX-07 |                                                                                 | todo    |
-| REQ-23 | 5   | IX-07 |                                                                                 | todo    |
-| REQ-24 | 6   | IX-08 |                                                                                 | todo    |
-| REQ-25 | 6   | IX-08 |                                                                                 | todo    |
-| REQ-26 | 6   | IX-08 |                                                                                 | todo    |
-| REQ-27 | 6   | IX-08 |                                                                                 | todo    |
-| REQ-28 | 6   | IX-08 |                                                                                 | todo    |
-| REQ-29 | 7   | IX-09 |                                                                                 | todo    |
-| REQ-30 | 7   | IX-09 |                                                                                 | todo    |
-| REQ-31 | 7   | IX-09 |                                                                                 | todo    |
-| REQ-32 | 7   | IX-09 |                                                                                 | todo    |
-| REQ-33 | 7   | IX-09 |                                                                                 | todo    |
-| REQ-34 | 8   | rule  |                                                                                 | todo    |
-| REQ-35 | 8   | rule  |                                                                                 | todo    |
-| REQ-36 | 8   | rule  |                                                                                 | todo    |
-| REQ-37 | 8   | rule  |                                                                                 | todo    |
-| REQ-38 | 6   | IX-08 |                                                                                 | todo    |
-| REQ-39 | 6   | IX-07 |                                                                                 | todo    |
-| REQ-40 | 1   | IX-01 | req_40_non_authority_cannot_initialize, req_40_upgrade_authority_can_initialize | done    |
-| REQ-41 | 2   | IX-01 | req_41_initialize_records_admin                                                 | done    |
-| REQ-42 | 2   | IX-01 | req_42_second_initialize_refused                                                | done    |
-| REQ-43 | 2   | IX-02 | req_43_cannot_authorize_a_revoked_wallet_again                                  | done    |
-| REQ-44 | 2   | IX-03 | req_44_cannot_revoke_an_unauthorized_wallet                                     | done    |
-| REQ-45 | 7   | IX-09 |                                                                                 | todo    |
-| REQ-46 | 4   | IX-06 |                                                                                 | todo    |
-| REQ-47 | 5   | IX-07 |                                                                                 | todo    |
-| REQ-48 | 4   | IX-06 |                                                                                 | todo    |
-| REQ-49 | 4   | IX-06 |                                                                                 | todo    |
-| REQ-50 | 6   | IX-06 |                                                                                 | todo    |
-| REQ-51 | 5   | IX-06 |                                                                                 | todo    |
-| REQ-52 | 4   | IX-10 |                                                                                 | todo    |
-| REQ-53 | 4   | IX-10 |                                                                                 | todo    |
-| REQ-54 | 4   | IX-10 |                                                                                 | todo    |
-| REQ-55 | 4   | IX-10 |                                                                                 | todo    |
-| REQ-56 | 4   | IX-10 |                                                                                 | todo    |
-| REQ-57 | 5   | IX-07 |                                                                                 | todo    |
-| REQ-58 | 5   | IX-07 |                                                                                 | todo    |
-| REQ-59 | 3   | IX-04 |                                                                                 | todo    |
-| REQ-60 | 5   | IX-07 |                                                                                 | todo    |
+| REQ    | Day | IX    | Test function                                                                                                  | Status  |
+| ------ | --- | ----- | -------------------------------------------------------------------------------------------------------------- | ------- |
+| REQ-01 | 2   | IX-02 | req_01_non_admin_cannot_authorize                                                                              | done    |
+| REQ-02 | 2   | IX-02 | req_02_admin_authorizes_attester                                                                               | done    |
+| REQ-03 | 2   | IX-03 | req_03_non_admin_cannot_revoke                                                                                 | done    |
+| REQ-04 | 2   | IX-03 | req_04_admin_revokes_attester                                                                                  | done    |
+| REQ-05 | 3   | IX-04 | req_05_register_project_records_owner                                                                          | done    |
+| REQ-06 | 3   | IX-04 | req_06_same_project_id_twice_refused                                                                           | done    |
+| REQ-07 | 3   | IX-05 | req_07_non_owner_cannot_register_period                                                                        | done    |
+| REQ-08 | 3   | IX-05 | req_08_register_period_awaiting_evidence                                                                       | done    |
+| REQ-09 | 3   | IX-05 | req_09_end_not_after_start_refused                                                                             | done    |
+| REQ-10 | 3   | IX-05 | req_10_period_starting_before_latest_end_refused (plus req_10_period_starting_exactly_at_previous_end_allowed) | done    |
+| REQ-11 | 4   | IX-06 |                                                                                                                | todo    |
+| REQ-12 | 4   | IX-06 |                                                                                                                | todo    |
+| REQ-13 | 4   | IX-06 |                                                                                                                | todo    |
+| REQ-14 | 4   | IX-06 |                                                                                                                | todo    |
+| REQ-15 | 4   | IX-06 |                                                                                                                | todo    |
+| REQ-16 | 4   | IX-06 |                                                                                                                | todo    |
+| REQ-17 | 5   | IX-06 |                                                                                                                | todo    |
+| REQ-18 | 5   | IX-07 |                                                                                                                | todo    |
+| REQ-19 | -   | -     | retired, replaced by REQ-55                                                                                    | retired |
+| REQ-20 | 5   | IX-07 |                                                                                                                | todo    |
+| REQ-21 | 5   | IX-07 |                                                                                                                | todo    |
+| REQ-22 | 5   | IX-07 |                                                                                                                | todo    |
+| REQ-23 | 5   | IX-07 |                                                                                                                | todo    |
+| REQ-24 | 6   | IX-08 |                                                                                                                | todo    |
+| REQ-25 | 6   | IX-08 |                                                                                                                | todo    |
+| REQ-26 | 6   | IX-08 |                                                                                                                | todo    |
+| REQ-27 | 6   | IX-08 |                                                                                                                | todo    |
+| REQ-28 | 6   | IX-08 |                                                                                                                | todo    |
+| REQ-29 | 7   | IX-09 |                                                                                                                | todo    |
+| REQ-30 | 7   | IX-09 |                                                                                                                | todo    |
+| REQ-31 | 7   | IX-09 |                                                                                                                | todo    |
+| REQ-32 | 7   | IX-09 |                                                                                                                | todo    |
+| REQ-33 | 7   | IX-09 |                                                                                                                | todo    |
+| REQ-34 | 8   | rule  |                                                                                                                | todo    |
+| REQ-35 | 8   | rule  |                                                                                                                | todo    |
+| REQ-36 | 8   | rule  |                                                                                                                | todo    |
+| REQ-37 | 8   | rule  |                                                                                                                | todo    |
+| REQ-38 | 6   | IX-08 |                                                                                                                | todo    |
+| REQ-39 | 6   | IX-07 |                                                                                                                | todo    |
+| REQ-40 | 1   | IX-01 | req_40_non_authority_cannot_initialize, req_40_upgrade_authority_can_initialize                                | done    |
+| REQ-41 | 2   | IX-01 | req_41_initialize_records_admin                                                                                | done    |
+| REQ-42 | 2   | IX-01 | req_42_second_initialize_refused                                                                               | done    |
+| REQ-43 | 2   | IX-02 | req_43_cannot_authorize_a_revoked_wallet_again                                                                 | done    |
+| REQ-44 | 2   | IX-03 | req_44_cannot_revoke_an_unauthorized_wallet                                                                    | done    |
+| REQ-45 | 7   | IX-09 |                                                                                                                | todo    |
+| REQ-46 | 4   | IX-06 |                                                                                                                | todo    |
+| REQ-47 | 5   | IX-07 |                                                                                                                | todo    |
+| REQ-48 | 4   | IX-06 |                                                                                                                | todo    |
+| REQ-49 | 4   | IX-06 |                                                                                                                | todo    |
+| REQ-50 | 6   | IX-06 |                                                                                                                | todo    |
+| REQ-51 | 5   | IX-06 |                                                                                                                | todo    |
+| REQ-52 | 4   | IX-10 |                                                                                                                | todo    |
+| REQ-53 | 4   | IX-10 |                                                                                                                | todo    |
+| REQ-54 | 4   | IX-10 |                                                                                                                | todo    |
+| REQ-55 | 4   | IX-10 |                                                                                                                | todo    |
+| REQ-56 | 4   | IX-10 |                                                                                                                | todo    |
+| REQ-57 | 5   | IX-07 |                                                                                                                | todo    |
+| REQ-58 | 5   | IX-07 |                                                                                                                | todo    |
+| REQ-59 | 3   | IX-04 | req_59_register_project_records_methodology                                                                    | done    |
+| REQ-60 | 5   | IX-07 |                                                                                                                | todo    |
