@@ -2,6 +2,7 @@
 
 pub mod admin;
 pub mod evidence;
+pub mod flow;
 pub mod issuance;
 pub mod project;
 pub mod seed;
