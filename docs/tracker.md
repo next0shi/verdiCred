@@ -12,12 +12,12 @@
 | REQ-08 | 3   | IX-05 | req_08_register_period_awaiting_evidence                                                                       | done    |
 | REQ-09 | 3   | IX-05 | req_09_end_not_after_start_refused                                                                             | done    |
 | REQ-10 | 3   | IX-05 | req_10_period_starting_before_latest_end_refused (plus req_10_period_starting_exactly_at_previous_end_allowed) | done    |
-| REQ-11 | 4   | IX-06 |                                                                                                                | todo    |
-| REQ-12 | 4   | IX-06 |                                                                                                                | todo    |
-| REQ-13 | 4   | IX-06 |                                                                                                                | todo    |
-| REQ-14 | 4   | IX-06 |                                                                                                                | todo    |
-| REQ-15 | 4   | IX-06 |                                                                                                                | todo    |
-| REQ-16 | 4   | IX-06 |                                                                                                                | todo    |
+| REQ-11 | 4   | IX-06 | req_11_non_owner_cannot_commit                                                                                 | done    |
+| REQ-12 | 4   | IX-06 | req_12_commit_before_period_end_refused (plus boundary test)                                                   | done    |
+| REQ-13 | 4   | IX-06 | req_13_zero_quantity_refused                                                                                   | done    |
+| REQ-14 | 4   | IX-06 | req_14_commit_records_commitment                                                                               | done    |
+| REQ-15 | 4   | IX-06 | req_15_second_commit_replaces_first                                                                            | done    |
+| REQ-16 | 4   | IX-06 | req_16_replacement_increases_revision                                                                          | done    |
 | REQ-17 | 5   | IX-06 |                                                                                                                | todo    |
 | REQ-18 | 5   | IX-07 |                                                                                                                | todo    |
 | REQ-19 | -   | -     | retired, replaced by REQ-55                                                                                    | retired |
@@ -47,10 +47,10 @@
 | REQ-43 | 2   | IX-02 | req_43_cannot_authorize_a_revoked_wallet_again                                                                 | done    |
 | REQ-44 | 2   | IX-03 | req_44_cannot_revoke_an_unauthorized_wallet                                                                    | done    |
 | REQ-45 | 7   | IX-09 |                                                                                                                | todo    |
-| REQ-46 | 4   | IX-06 |                                                                                                                | todo    |
+| REQ-46 | 4   | IX-06 | req_46_replacement_publishes_replaced_hash                                                                     | done    |
 | REQ-47 | 5   | IX-07 |                                                                                                                | todo    |
-| REQ-48 | 4   | IX-06 |                                                                                                                | todo    |
-| REQ-49 | 4   | IX-06 |                                                                                                                | todo    |
+| REQ-48 | 4   | IX-06 | req_48_empty_cid_refused                                                                                       | done    |
+| REQ-49 | 4   | IX-06 | req_49_cid_longer_than_64_refused (plus boundary test)                                                         | done    |
 | REQ-50 | 6   | IX-06 |                                                                                                                | todo    |
 | REQ-51 | 5   | IX-06 |                                                                                                                | todo    |
 | REQ-52 | 4   | IX-10 | req_52_non_admin_cannot_assign                                                                                 | done    |
