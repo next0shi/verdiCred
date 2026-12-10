@@ -4,7 +4,7 @@ use anchor_lang::{
 };
 use solana_instruction::Instruction;
 use verdicred::constants::*;
-
+use verdicred::state::Project;
 use super::Env;
 
 impl Env {
@@ -56,6 +56,38 @@ impl Env {
             .to_account_metas(None),
             data: verdicred::instruction::RevokeAttester {}.data(),
         }
+    }
+
+    pub fn ix_assign_with(
+        &self,
+        signer: &Pubkey,
+        project: &Pubkey,
+        wallet: &Pubkey,
+        current: Option<Pubkey>,
+    ) -> Instruction {
+        Instruction {
+            program_id: self.program_id,
+            accounts: verdicred::accounts::AssignAttester {
+                admin: *signer,
+                config: self.config_pda(),
+                project: *project,
+                attester: self.attester_pda(wallet),
+                current_attester: current,
+            }
+            .to_account_metas(None),
+            data: verdicred::instruction::AssignAttester {}.data(),
+        }
+    }
+
+    /// Passes the current Attester's record automatically when one is assigned.
+    pub fn ix_assign(&self, signer: &Pubkey, project: &Pubkey, wallet: &Pubkey) -> Instruction {
+        let p: Project = self.account(project);
+        let current = if p.assigned_attester == Pubkey::default() {
+            None
+        } else {
+            Some(self.attester_pda(&p.assigned_attester))
+        };
+        self.ix_assign_with(signer, project, wallet, current)
     }
 
 }
