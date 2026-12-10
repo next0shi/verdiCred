@@ -53,11 +53,11 @@
 | REQ-49 | 4   | IX-06 |                                                                                                                | todo    |
 | REQ-50 | 6   | IX-06 |                                                                                                                | todo    |
 | REQ-51 | 5   | IX-06 |                                                                                                                | todo    |
-| REQ-52 | 4   | IX-10 |                                                                                                                | todo    |
-| REQ-53 | 4   | IX-10 |                                                                                                                | todo    |
-| REQ-54 | 4   | IX-10 |                                                                                                                | todo    |
-| REQ-55 | 4   | IX-10 |                                                                                                                | todo    |
-| REQ-56 | 4   | IX-10 |                                                                                                                | todo    |
+| REQ-52 | 4   | IX-10 | req_52_non_admin_cannot_assign                                                                                 | done    |
+| REQ-53 | 4   | IX-10 | req_53_admin_assigns_authorized_attester                                                                       | done    |
+| REQ-54 | 4   | IX-10 | req_54_cannot_assign_a_revoked_attester                                                                        | done    |
+| REQ-55 | 4   | IX-10 | req_55_cannot_assign_the_project_owner                                                                         | done    |
+| REQ-56 | 4   | IX-10 | req_56_cannot_replace_a_still_authorized_attester (plus two extra edge tests)                                  | done    |
 | REQ-57 | 5   | IX-07 |                                                                                                                | todo    |
 | REQ-58 | 5   | IX-07 |                                                                                                                | todo    |
 | REQ-59 | 3   | IX-04 | req_59_register_project_records_methodology                                                                    | done    |
