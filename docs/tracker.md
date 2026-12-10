@@ -19,12 +19,12 @@
 | REQ-15 | 4   | IX-06 | req_15_second_commit_replaces_first                                                                            | done    |
 | REQ-16 | 4   | IX-06 | req_16_replacement_increases_revision                                                                          | done    |
 | REQ-17 | 5   | IX-06 |                                                                                                                | todo    |
-| REQ-18 | 5   | IX-07 |                                                                                                                | todo    |
+| REQ-18 | 5   | IX-07 | req_18_revoked_attester_cannot_attest (plus unregistered-wallet test)                                          | done    |
 | REQ-19 | -   | -     | retired, replaced by REQ-55                                                                                    | retired |
-| REQ-20 | 5   | IX-07 |                                                                                                                | todo    |
-| REQ-21 | 5   | IX-07 |                                                                                                                | todo    |
-| REQ-22 | 5   | IX-07 |                                                                                                                | todo    |
-| REQ-23 | 5   | IX-07 |                                                                                                                | todo    |
+| REQ-20 | 5   | IX-07 | req_20_period_without_evidence_refused                                                                         | done    |
+| REQ-21 | 5   | IX-07 | req_21_wrong_evidence_hash_refused (plus r1 test)                                                              | done    |
+| REQ-22 | 5   | IX-07 | req_22_second_attestation_by_authorized_attester_refused (plus two re-attestation tests)                       | done    |
+| REQ-23 | 5   | IX-07 | req_23_attestation_is_recorded                                                                                 | done    |
 | REQ-24 | 6   | IX-08 |                                                                                                                | todo    |
 | REQ-25 | 6   | IX-08 |                                                                                                                | todo    |
 | REQ-26 | 6   | IX-08 |                                                                                                                | todo    |
@@ -48,7 +48,7 @@
 | REQ-44 | 2   | IX-03 | req_44_cannot_revoke_an_unauthorized_wallet                                                                    | done    |
 | REQ-45 | 7   | IX-09 |                                                                                                                | todo    |
 | REQ-46 | 4   | IX-06 | req_46_replacement_publishes_replaced_hash                                                                     | done    |
-| REQ-47 | 5   | IX-07 |                                                                                                                | todo    |
+| REQ-47 | 5   | IX-07 | req_47_wrong_quantity_refused                                                                                  | done    |
 | REQ-48 | 4   | IX-06 | req_48_empty_cid_refused                                                                                       | done    |
 | REQ-49 | 4   | IX-06 | req_49_cid_longer_than_64_refused (plus boundary test)                                                         | done    |
 | REQ-50 | 6   | IX-06 |                                                                                                                | todo    |
@@ -58,7 +58,7 @@
 | REQ-54 | 4   | IX-10 | req_54_cannot_assign_a_revoked_attester                                                                        | done    |
 | REQ-55 | 4   | IX-10 | req_55_cannot_assign_the_project_owner                                                                         | done    |
 | REQ-56 | 4   | IX-10 | req_56_cannot_replace_a_still_authorized_attester (plus two extra edge tests)                                  | done    |
-| REQ-57 | 5   | IX-07 |                                                                                                                | todo    |
-| REQ-58 | 5   | IX-07 |                                                                                                                | todo    |
+| REQ-57 | 5   | IX-07 | req_57_authorized_but_unassigned_attester_refused                                                              | done    |
+| REQ-58 | 5   | IX-07 | req_58_project_without_assigned_attester_refused                                                               | done    |
 | REQ-59 | 3   | IX-04 | req_59_register_project_records_methodology                                                                    | done    |
-| REQ-60 | 5   | IX-07 |                                                                                                                | todo    |
+| REQ-60 | 5   | IX-07 | req_60_wrong_methodology_refused                                                                               | done    |
