@@ -29,6 +29,14 @@ pub struct CommitEvidence<'info> {
         constraint = period.project == project.key()
     )]
     pub period: Account<'info, MonitoringPeriod>,
+
+    /// The Attester who attested this period. Needed only when the period is Attested,
+    /// to prove they have been revoked (REQ-17, REQ-51).
+    #[account(
+        seeds = [ATTESTER_SEED, period.attester.as_ref()],
+        bump
+    )]
+    pub previous_attester: Option<Account<'info, Attester>>,
 }
 
 pub fn commit_evidence_handler(
@@ -39,11 +47,14 @@ pub fn commit_evidence_handler(
 ) -> Result<()> {
     let period = &mut ctx.accounts.period;
 
-
-
     match period.status {
-        PeriodStatus::Attested => return err!(VerdiError::PeriodAlreadyAttested),
         PeriodStatus::Issued => return err!(VerdiError::PeriodAlreadyIssued),
+        PeriodStatus::Attested => match &ctx.accounts.previous_attester {
+            // The Attester was revoked, so their approval no longer counts (REQ-51).
+            Some(prev) if !prev.authorized => {}
+            // Attested by an Attester who is still authorized (REQ-17).
+            _ => return err!(VerdiError::PeriodAlreadyAttested),
+        },
         PeriodStatus::AwaitingEvidence | PeriodStatus::AwaitingAttestation => {}
     }
 
@@ -55,7 +66,7 @@ pub fn commit_evidence_handler(
 
     let new_revision = period.revision.checked_add(1).ok_or(ProgramError::ArithmeticOverflow)?;
 
-    if period.status == PeriodStatus::AwaitingAttestation {
+    if period.status != PeriodStatus::AwaitingEvidence {
         emit!(EvidenceReplaced {
             project: ctx.accounts.project.key(),
             period: period.key(),
@@ -64,6 +75,11 @@ pub fn commit_evidence_handler(
             new_hash: evidence_hash,
         });
     }
+
+    // Any earlier attestation is discarded.
+    period.approved_quantity = 0;
+    period.attester = Pubkey::default();
+    period.attested_at = 0;
 
     period.evidence_hash = evidence_hash;
     period.ipfs_cid = ipfs_cid;
