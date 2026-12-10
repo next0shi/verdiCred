@@ -15,12 +15,28 @@ impl Env {
         ipfs_cid: &str,
         proposed_quantity: u64,
     ) -> Instruction {
+        self.ix_commit_evidence_with(signer, project, index, evidence_hash, ipfs_cid, proposed_quantity, None)
+    }
+
+    /// Same as `ix_commit_evidence`, but passes the Attester record of the wallet that
+    /// attested the period. Required when the period is Attested (REQ-17, REQ-51).
+    pub fn ix_commit_evidence_with(
+        &self,
+        signer: &Pubkey,
+        project: &Pubkey,
+        index: u32,
+        evidence_hash: [u8; 32],
+        ipfs_cid: &str,
+        proposed_quantity: u64,
+        previous_attester: Option<Pubkey>,
+    ) -> Instruction {
         Instruction {
             program_id: self.program_id,
             accounts: verdicred::accounts::CommitEvidence {
                 owner: *signer,
                 project: *project,
                 period: self.period_pda(project, index),
+                previous_attester,
             }
             .to_account_metas(None),
             data: verdicred::instruction::CommitEvidence {
