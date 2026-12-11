@@ -59,7 +59,6 @@ pub fn commit_evidence_handler(
     }
 
     let now = Clock::get()?.unix_timestamp;
-    let period = &mut ctx.accounts.period;
     require!(now >= period.end, VerdiError::PeriodNotEnded);
     require!(proposed_quantity > 0, VerdiError::ZeroQuantity);
     require!(!ipfs_cid.is_empty(), VerdiError::EmptyCid);
@@ -87,11 +86,5 @@ pub fn commit_evidence_handler(
     period.proposed_quantity = proposed_quantity;
     period.revision = new_revision;
     period.status = PeriodStatus::AwaitingAttestation;
-    if status == PeriodStatus::Attested {
-        // The old approval no longer stands behind this evidence.
-        period.approved_quantity = 0;
-        period.attester = Pubkey::default();
-        period.attested_at = 0;
-    }
     Ok(())
 }
