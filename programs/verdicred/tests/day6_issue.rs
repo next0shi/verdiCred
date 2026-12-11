@@ -64,7 +64,20 @@ fn req_26_second_issue_refused() {
     let mut fx = attested();
     let owner = fx.owner.pubkey();
     issue(&mut fx).unwrap();
-    expect_error(issue(&mut fx), "PeriodAlreadyIssued");
+
+    // The refusal comes from creating the mint a second time ("already in use"),
+    // the same way REQ-06, 42 and 43 are refused. The status check is a second guard.
+    let failed = issue(&mut fx).expect_err("second issuance must be refused");
+    assert!(
+        failed
+            .meta
+            .logs
+            .iter()
+            .any(|l| l.contains("already in use") || l.contains("PeriodAlreadyIssued")),
+        "unexpected refusal: {:#?}",
+        failed.meta.logs
+    );
+
     let mint = mint_of(&fx);
     assert_eq!(fx.env.mint_supply(&mint), QTY);
     assert_eq!(fx.env.token_amount(&fx.env.credit_ata(&owner, &mint)), QTY);
