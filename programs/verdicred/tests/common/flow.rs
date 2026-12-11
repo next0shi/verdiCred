@@ -74,3 +74,17 @@ pub fn commit(fx: &mut Fx, hash: [u8; 32], qty: u64) -> SendResult {
     let ix = fx.env.ix_commit_evidence(&owner.pubkey(), &fx.project, 0, hash, CID, qty);
     fx.env.send(&[ix], &[&owner])
 }
+
+/// Registry ready, period 0 committed (H1, 500) and attested by A.
+pub fn attested() -> Fx {
+    let mut fx = setup();
+    let a = fx.a.insecure_clone();
+    attest(&mut fx, &a, H1, QTY, METHOD).unwrap();
+    fx
+}
+
+pub fn issue(fx: &mut Fx) -> SendResult {
+    let owner = fx.owner.insecure_clone();
+    let ix = fx.env.ix_issue(&owner.pubkey(), &fx.project, 0);
+    fx.env.send(&[ix], &[&owner])
+}
