@@ -4,7 +4,7 @@ use anchor_lang::{
 };
 use solana_instruction::Instruction;
 use verdicred::constants::*;
-use verdicred::state::Project;
+use verdicred::state::{MonitoringPeriod, PeriodStatus, Project};
 use super::Env;
 
 impl Env {
@@ -88,6 +88,55 @@ impl Env {
             Some(self.attester_pda(&p.assigned_attester))
         };
         self.ix_assign_with(signer, project, wallet, current)
+    }
+
+    /// Attest period `index` of `project`. Passes the previous Attester's record
+    /// automatically when the period is already attested.
+    pub fn ix_attest(
+        &self,
+        signer: &Pubkey,
+        project: &Pubkey,
+        index: u32,
+        hash: [u8; 32],
+        quantity: u64,
+        methodology: u32,
+    ) -> Instruction {
+        let p: MonitoringPeriod = self.account(&self.period_pda(project, index));
+        let prev = if p.status == PeriodStatus::Attested {
+            Some(self.attester_pda(&p.attester))
+        } else {
+            None
+        };
+        self.ix_attest_with(signer, project, index, hash, quantity, methodology, prev)
+    }
+
+    pub fn ix_attest_with(
+        &self,
+        signer: &Pubkey,
+        project: &Pubkey,
+        index: u32,
+        hash: [u8; 32],
+        quantity: u64,
+        methodology: u32,
+        previous_attester: Option<Pubkey>,
+    ) -> Instruction {
+        Instruction {
+            program_id: self.program_id,
+            accounts: verdicred::accounts::AttestPeriod {
+                attester_wallet: *signer,
+                attester: self.attester_pda(signer),
+                project: *project,
+                period: self.period_pda(project, index),
+                previous_attester,
+            }
+            .to_account_metas(None),
+            data: verdicred::instruction::AttestPeriod {
+                approved_hash: hash,
+                approved_quantity: quantity,
+                approved_methodology: methodology,
+            }
+            .data(),
+        }
     }
 
 }

@@ -30,9 +30,12 @@ pub struct CommitEvidence<'info> {
     )]
     pub period: Account<'info, MonitoringPeriod>,
 
-    /// Attester record of the wallet that attested this period.
-    /// Only needed when the period is Attested (REQ-17, REQ-51).
-    /// Pass the program id when the period is not Attested.
+    /// The Attester who attested this period. Needed only when the period is Attested,
+    /// to prove they have been revoked (REQ-17, REQ-51).
+    #[account(
+        seeds = [ATTESTER_SEED, period.attester.as_ref()],
+        bump
+    )]
     pub previous_attester: Option<Account<'info, Attester>>,
 }
 
@@ -42,26 +45,17 @@ pub fn commit_evidence_handler(
     ipfs_cid: String,
     proposed_quantity: u64,
 ) -> Result<()> {
-    let status = ctx.accounts.period.status;
+    let period = &mut ctx.accounts.period;
 
-    // REQ-50: an issued period can never take new evidence.
-    require!(status != PeriodStatus::Issued, VerdiError::PeriodAlreadyIssued);
-
-    // REQ-17 / REQ-51: an attested period is locked only while its Attester is still authorized.
-    // If that Attester has been revoked, the new commit is allowed and the period goes back
-    // to AwaitingAttestation.
-    if status == PeriodStatus::Attested {
-        let previous = ctx
-            .accounts
-            .previous_attester
-            .as_ref()
-            .ok_or(VerdiError::PeriodAlreadyAttested)?;
-        let (expected, _) = Pubkey::find_program_address(
-            &[ATTESTER_SEED, ctx.accounts.period.attester.as_ref()],
-            ctx.program_id,
-        );
-        require_keys_eq!(previous.key(), expected, VerdiError::PeriodAlreadyAttested);
-        require!(!previous.authorized, VerdiError::PeriodAlreadyAttested);
+    match period.status {
+        PeriodStatus::Issued => return err!(VerdiError::PeriodAlreadyIssued),
+        PeriodStatus::Attested => match &ctx.accounts.previous_attester {
+            // The Attester was revoked, so their approval no longer counts (REQ-51).
+            Some(prev) if !prev.authorized => {}
+            // Attested by an Attester who is still authorized (REQ-17).
+            _ => return err!(VerdiError::PeriodAlreadyAttested),
+        },
+        PeriodStatus::AwaitingEvidence | PeriodStatus::AwaitingAttestation => {}
     }
 
     let now = Clock::get()?.unix_timestamp;
@@ -73,7 +67,7 @@ pub fn commit_evidence_handler(
 
     let new_revision = period.revision.checked_add(1).ok_or(ProgramError::ArithmeticOverflow)?;
 
-    if status == PeriodStatus::AwaitingAttestation || status == PeriodStatus::Attested {
+    if period.status != PeriodStatus::AwaitingEvidence {
         emit!(EvidenceReplaced {
             project: ctx.accounts.project.key(),
             period: period.key(),
@@ -82,6 +76,11 @@ pub fn commit_evidence_handler(
             new_hash: evidence_hash,
         });
     }
+
+    // Any earlier attestation is discarded.
+    period.approved_quantity = 0;
+    period.attester = Pubkey::default();
+    period.attested_at = 0;
 
     period.evidence_hash = evidence_hash;
     period.ipfs_cid = ipfs_cid;

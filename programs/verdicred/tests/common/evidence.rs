@@ -1,11 +1,13 @@
 use anchor_lang::{prelude::Pubkey, AnchorDeserialize, Discriminator, InstructionData, ToAccountMetas};
 use base64::{engine::general_purpose::STANDARD, Engine};
 use solana_instruction::Instruction;
+use verdicred::state::{MonitoringPeriod, PeriodStatus};
 
 use super::Env;
 
 impl Env {
-    /// Commit evidence for period `index` of `project`.
+    /// Commit evidence for period `index`. Passes the previous Attester's record
+    /// automatically when the period is attested.
     pub fn ix_commit_evidence(
         &self,
         signer: &Pubkey,
@@ -15,11 +17,15 @@ impl Env {
         ipfs_cid: &str,
         proposed_quantity: u64,
     ) -> Instruction {
-        self.ix_commit_evidence_with(signer, project, index, evidence_hash, ipfs_cid, proposed_quantity, None)
+        let p: MonitoringPeriod = self.account(&self.period_pda(project, index));
+        let prev = if p.status == PeriodStatus::Attested {
+            Some(self.attester_pda(&p.attester))
+        } else {
+            None
+        };
+        self.ix_commit_evidence_with(signer, project, index, evidence_hash, ipfs_cid, proposed_quantity, prev)
     }
 
-    /// Same as `ix_commit_evidence`, but passes the Attester record of the wallet that
-    /// attested the period. Required when the period is Attested (REQ-17, REQ-51).
     pub fn ix_commit_evidence_with(
         &self,
         signer: &Pubkey,
