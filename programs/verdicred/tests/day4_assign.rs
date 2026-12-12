@@ -62,7 +62,10 @@ fn req_54_cannot_assign_a_revoked_attester() {
     let a = Keypair::new();
     authorize(&mut env, &a.pubkey());
     revoke(&mut env, &a.pubkey());
-    expect_error(assign(&mut env, &project, &a.pubkey()), "AttesterNotAuthorized");
+    expect_error(
+        assign(&mut env, &project, &a.pubkey()),
+        "AttesterNotAuthorized",
+    );
     let p: Project = env.account(&project);
     assert_eq!(p.assigned_attester, Pubkey::default());
 }
@@ -71,7 +74,10 @@ fn req_54_cannot_assign_a_revoked_attester() {
 fn req_55_cannot_assign_the_project_owner() {
     let (mut env, owner, project) = setup();
     authorize(&mut env, &owner.pubkey()); // owner is also an authorized Attester
-    expect_error(assign(&mut env, &project, &owner.pubkey()), "AttesterIsProjectOwner");
+    expect_error(
+        assign(&mut env, &project, &owner.pubkey()),
+        "AttesterIsProjectOwner",
+    );
     let p: Project = env.account(&project);
     assert_eq!(p.assigned_attester, Pubkey::default());
 }
@@ -84,7 +90,10 @@ fn req_56_cannot_replace_a_still_authorized_attester() {
     authorize(&mut env, &a.pubkey());
     authorize(&mut env, &b.pubkey());
     assign(&mut env, &project, &a.pubkey()).unwrap();
-    expect_error(assign(&mut env, &project, &b.pubkey()), "AssignedAttesterStillAuthorized");
+    expect_error(
+        assign(&mut env, &project, &b.pubkey()),
+        "AssignedAttesterStillAuthorized",
+    );
     let p: Project = env.account(&project);
     assert_eq!(p.assigned_attester, a.pubkey());
 }

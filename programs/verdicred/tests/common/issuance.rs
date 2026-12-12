@@ -11,14 +11,23 @@ impl Env {
     }
 
     pub fn credit_ata(&self, wallet: &Pubkey, mint: &Pubkey) -> Pubkey {
-        associated_token::get_associated_token_address_with_program_id(wallet, mint, &token_2022::ID)
+        associated_token::get_associated_token_address_with_program_id(
+            wallet,
+            mint,
+            &token_2022::ID,
+        )
     }
 
     pub fn owner_credit_ata(&self, owner: &Pubkey, credit_mint: &Pubkey) -> Pubkey {
         self.credit_ata(owner, credit_mint)
     }
 
-    pub fn retirement_pda(&self, credit_mint: &Pubkey, holder: &Pubkey, retirement_id: u64) -> Pubkey {
+    pub fn retirement_pda(
+        &self,
+        credit_mint: &Pubkey,
+        holder: &Pubkey,
+        retirement_id: u64,
+    ) -> Pubkey {
         Pubkey::find_program_address(
             &[
                 RETIREMENT_SEED,
@@ -86,7 +95,14 @@ impl Env {
     ) -> Instruction {
         let credit_mint = self.credit_mint_pda(period);
         let holder_credit_ata = self.owner_credit_ata(holder, &credit_mint);
-        self.ix_retire_with_mint(holder, period, &credit_mint, &holder_credit_ata, amount, retirement_id)
+        self.ix_retire_with_mint(
+            holder,
+            period,
+            &credit_mint,
+            &holder_credit_ata,
+            amount,
+            retirement_id,
+        )
     }
 
     pub fn ix_retire_with_mint(
@@ -111,7 +127,11 @@ impl Env {
                 clock: solana_clock::sysvar::ID,
             }
             .to_account_metas(None),
-            data: verdicred::instruction::RetireCredits { amount, retirement_id }.data(),
+            data: verdicred::instruction::RetireCredits {
+                amount,
+                retirement_id,
+            }
+            .data(),
         }
     }
 

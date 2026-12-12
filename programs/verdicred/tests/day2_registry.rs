@@ -45,7 +45,10 @@ fn req_01_non_admin_cannot_authorize() {
     env.fund(&intruder);
     let ix = env.ix_authorize(&intruder.pubkey(), &a.pubkey());
     expect_error(env.send(&[ix], &[&intruder]), "NotAdmin");
-    assert!(env.svm.get_account(&env.attester_pda(&a.pubkey())).is_none());
+    assert!(env
+        .svm
+        .get_account(&env.attester_pda(&a.pubkey()))
+        .is_none());
 }
 
 #[test]

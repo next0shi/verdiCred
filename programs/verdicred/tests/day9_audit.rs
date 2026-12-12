@@ -26,9 +26,15 @@ fn audit_attest_rejects_a_period_from_another_project() {
     let owner2 = Keypair::new();
     let project2 = fx.env.seed_project(&owner2.pubkey(), 2, METHOD, a.pubkey());
     let period2 = fx.env.seed_period(
-        &project2, 0, BASE_TIME - 100 * DAY, BASE_TIME - DAY, PeriodStatus::AwaitingAttestation,
+        &project2,
+        0,
+        BASE_TIME - 100 * DAY,
+        BASE_TIME - DAY,
+        PeriodStatus::AwaitingAttestation,
     );
-    let mut ix = fx.env.ix_attest(&a.pubkey(), &fx.project, 0, H1, QTY, METHOD);
+    let mut ix = fx
+        .env
+        .ix_attest(&a.pubkey(), &fx.project, 0, H1, QTY, METHOD);
     swap_account(&mut ix, &fx.period, &period2);
     assert!(fx.env.send(&[ix], &[&a]).is_err());
     let p: MonitoringPeriod = fx.env.account(&period2);
@@ -45,7 +51,9 @@ fn audit_commit_cannot_unlock_with_another_revoked_attesters_record() {
     let owner = fx.owner.insecure_clone();
     let a_rec = fx.env.attester_pda(&a.pubkey());
     let c_rec = fx.env.attester_pda(&c.pubkey());
-    let mut ix = fx.env.ix_commit_evidence(&owner.pubkey(), &fx.project, 0, H2, CID, QTY);
+    let mut ix = fx
+        .env
+        .ix_commit_evidence(&owner.pubkey(), &fx.project, 0, H2, CID, QTY);
     swap_account(&mut ix, &a_rec, &c_rec);
     assert!(fx.env.send(&[ix], &[&owner]).is_err());
     let p: MonitoringPeriod = fx.env.account(&fx.period);
@@ -65,7 +73,11 @@ fn audit_issue_cannot_use_a_different_attesters_record() {
     let mut ix = fx.env.ix_issue_for(&owner.pubkey(), &fx.project, 0);
     swap_account(&mut ix, &a_rec, &b_rec);
     assert!(fx.env.send(&[ix], &[&owner]).is_err());
-    assert!(fx.env.svm.get_account(&fx.env.credit_mint_pda(&fx.period)).is_none());
+    assert!(fx
+        .env
+        .svm
+        .get_account(&fx.env.credit_mint_pda(&fx.period))
+        .is_none());
 }
 
 #[test]
@@ -77,7 +89,9 @@ fn audit_assign_cannot_use_a_different_revoked_record() {
     let e = new_attester(&mut fx.env); // the wallet the Admin wants to assign
     let a_rec = fx.env.attester_pda(&a.pubkey());
     let d_rec = fx.env.attester_pda(&d.pubkey());
-    let mut ix = fx.env.ix_assign(&fx.env.admin.pubkey(), &fx.project, &e.pubkey());
+    let mut ix = fx
+        .env
+        .ix_assign(&fx.env.admin.pubkey(), &fx.project, &e.pubkey());
     swap_account(&mut ix, &a_rec, &d_rec);
     assert!(fx.env.send_as_admin(&[ix]).is_err());
     let p: Project = fx.env.account(&fx.project);
@@ -89,10 +103,16 @@ fn audit_issue_rejects_the_legacy_token_program() {
     let mut fx = attested();
     let owner = fx.owner.insecure_clone();
     let mut ix = fx.env.ix_issue_for(&owner.pubkey(), &fx.project, 0);
-    let legacy: Pubkey = "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA".parse().unwrap();
+    let legacy: Pubkey = "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        .parse()
+        .unwrap();
     swap_account(&mut ix, &anchor_spl::token_2022::ID, &legacy);
     assert!(fx.env.send(&[ix], &[&owner]).is_err());
-    assert!(fx.env.svm.get_account(&fx.env.credit_mint_pda(&fx.period)).is_none());
+    assert!(fx
+        .env
+        .svm
+        .get_account(&fx.env.credit_mint_pda(&fx.period))
+        .is_none());
 }
 
 #[test]
@@ -104,8 +124,15 @@ fn audit_instructions_fit_the_default_compute_budget() {
     let owner = fx.owner.insecure_clone();
     let ix = fx.env.ix_retire(&owner.pubkey(), &fx.period, 10, 0);
     let retire_meta = fx.env.send(&[ix], &[&owner]).unwrap();
-    for (name, meta) in [("attest", attest_meta), ("issue", issue_meta), ("retire", retire_meta)] {
+    for (name, meta) in [
+        ("attest", attest_meta),
+        ("issue", issue_meta),
+        ("retire", retire_meta),
+    ] {
         println!("{name}: {} compute units", meta.compute_units_consumed);
-        assert!(meta.compute_units_consumed < 200_000, "{name} is too expensive");
+        assert!(
+            meta.compute_units_consumed < 200_000,
+            "{name} is too expensive"
+        );
     }
 }

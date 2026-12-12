@@ -25,7 +25,8 @@ fn commit_with(
     project: &Pubkey,
     previous_attester: Option<Pubkey>,
 ) -> SendResult {
-    let ix = env.ix_commit_evidence_with(&owner.pubkey(), project, 0, H2, CID, 600, previous_attester);
+    let ix =
+        env.ix_commit_evidence_with(&owner.pubkey(), project, 0, H2, CID, 600, previous_attester);
     env.send(&[ix], &[owner])
 }
 
@@ -46,7 +47,10 @@ fn req_17_attested_by_authorized_attester_refuses_new_commit() {
 #[test]
 fn req_17_attested_period_without_attester_record_refused() {
     let (mut env, owner, project, period, _attester_record) = attested_setup(false);
-    expect_error(commit_with(&mut env, &owner, &project, None), "PeriodAlreadyAttested");
+    expect_error(
+        commit_with(&mut env, &owner, &project, None),
+        "PeriodAlreadyAttested",
+    );
     let after: MonitoringPeriod = env.account(&period);
     assert_eq!(after.status, PeriodStatus::Attested);
 }

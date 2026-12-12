@@ -32,7 +32,10 @@ pub fn register_period_handler(ctx: Context<RegisterPeriod>, start: i64, end: i6
 
     let project = &mut ctx.accounts.project;
     if project.period_count > 0 {
-        require!(start >= project.last_period_end, VerdiError::PeriodStartsBeforeLatestEnd);
+        require!(
+            start >= project.last_period_end,
+            VerdiError::PeriodStartsBeforeLatestEnd
+        );
     }
 
     ctx.accounts.period.set_inner(MonitoringPeriod {

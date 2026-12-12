@@ -64,7 +64,10 @@ pub fn commit_evidence_handler(
     require!(!ipfs_cid.is_empty(), VerdiError::EmptyCid);
     require!(ipfs_cid.len() <= MAX_CID_LEN, VerdiError::CidTooLong);
 
-    let new_revision = period.revision.checked_add(1).ok_or(ProgramError::ArithmeticOverflow)?;
+    let new_revision = period
+        .revision
+        .checked_add(1)
+        .ok_or(ProgramError::ArithmeticOverflow)?;
 
     if period.status != PeriodStatus::AwaitingEvidence {
         emit!(EvidenceReplaced {

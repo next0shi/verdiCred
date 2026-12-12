@@ -43,7 +43,10 @@ pub fn assign_attester_handler(ctx: Context<AssignAttester>) -> Result<()> {
     if project.assigned_attester != Pubkey::default() {
         match &ctx.accounts.current_attester {
             Some(current) => {
-                require!(!current.authorized, VerdiError::AssignedAttesterStillAuthorized)
+                require!(
+                    !current.authorized,
+                    VerdiError::AssignedAttesterStillAuthorized
+                )
             }
             // Cannot prove the current Attester is revoked, so refuse.
             None => return err!(VerdiError::AssignedAttesterStillAuthorized),

@@ -19,7 +19,10 @@ const HASHES: [[u8; 32]; 3] = [H1, H2, H3];
 type Stats = HashMap<&'static str, (u32, u32)>; // name -> (succeeded, attempted)
 
 fn env_u64(name: &str, default: u64) -> u64 {
-    std::env::var(name).ok().and_then(|v| v.parse().ok()).unwrap_or(default)
+    std::env::var(name)
+        .ok()
+        .and_then(|v| v.parse().ok())
+        .unwrap_or(default)
 }
 
 fn pick(rng: &mut ChaCha8Rng, n: usize) -> usize {
@@ -39,7 +42,11 @@ fn bump(stats: &mut Stats, name: &'static str, ok: bool) {
 }
 
 fn tag(ok: bool) -> &'static str {
-    if ok { "ok" } else { "refused" }
+    if ok {
+        "ok"
+    } else {
+        "refused"
+    }
 }
 
 // ---------------------------------------------------------------- world and model
@@ -64,7 +71,10 @@ impl World {
         let friend = Keypair::new();
         let stranger = Keypair::new();
         let attesters: Vec<Keypair> = (0..3).map(|_| Keypair::new()).collect();
-        for k in [&owner, &friend, &stranger].into_iter().chain(attesters.iter()) {
+        for k in [&owner, &friend, &stranger]
+            .into_iter()
+            .chain(attesters.iter())
+        {
             env.fund(k);
         }
         let project_id = seed + 1;
@@ -136,7 +146,9 @@ struct Model {
 /// Usually (75%) a period where the action can work, otherwise any period.
 /// `w.periods` must not be empty.
 fn pick_period(rng: &mut ChaCha8Rng, w: &World, ready: impl Fn(&Pubkey) -> bool) -> usize {
-    let good: Vec<usize> = (0..w.periods.len()).filter(|&i| ready(&w.periods[i])).collect();
+    let good: Vec<usize> = (0..w.periods.len())
+        .filter(|&i| ready(&w.periods[i]))
+        .collect();
     if !good.is_empty() && chance(rng, 75) {
         good[pick(rng, good.len())]
     } else {
@@ -148,7 +160,13 @@ fn has_mint(env: &Env, period: &Pubkey) -> bool {
     env.svm.get_account(&env.credit_mint_pda(period)).is_some()
 }
 
-fn act(env: &mut Env, rng: &mut ChaCha8Rng, w: &mut World, m: &mut Model, stats: &mut Stats) -> String {
+fn act(
+    env: &mut Env,
+    rng: &mut ChaCha8Rng,
+    w: &mut World,
+    m: &mut Model,
+    stats: &mut Stats,
+) -> String {
     // A fresh blockhash, so a repeated action is not rejected as AlreadyProcessed
     env.svm.expire_blockhash();
     let roll = rng.next_u64() % 100;
@@ -191,7 +209,11 @@ fn act(env: &mut Env, rng: &mut ChaCha8Rng, w: &mut World, m: &mut Model, stats:
             let len = (5 + rng.next_u64() % 25) as i64 * DAY;
             let start = w.next_start;
             let future = chance(rng, 5);
-            let mut end = if future { BASE_TIME + 5 * DAY } else { start + len };
+            let mut end = if future {
+                BASE_TIME + 5 * DAY
+            } else {
+                start + len
+            };
             if !future && end > BASE_TIME - DAY {
                 return "register_period skipped".to_string();
             }
@@ -224,11 +246,21 @@ fn act(env: &mut Env, rng: &mut ChaCha8Rng, w: &mut World, m: &mut Model, stats:
                 1 => "x".repeat(65),
                 _ => "bafy-fuzz".to_string(),
             };
-            let signer = if chance(rng, 90) { &w.owner } else { &w.stranger };
-            let ix = env.ix_commit_evidence(&signer.pubkey(), &w.project, i as u32, hash, &cid, qty);
+            let signer = if chance(rng, 90) {
+                &w.owner
+            } else {
+                &w.stranger
+            };
+            let ix =
+                env.ix_commit_evidence(&signer.pubkey(), &w.project, i as u32, hash, &cid, qty);
             let ok = env.send(&[ix], &[signer]).is_ok();
             bump(stats, "commit", ok);
-            format!("commit p{i} hash={} qty={qty} cid_len={} -> {}", hash[0], cid.len(), tag(ok))
+            format!(
+                "commit p{i} hash={} qty={qty} cid_len={} -> {}",
+                hash[0],
+                cid.len(),
+                tag(ok)
+            )
         }
         // Someone attests
         48..=65 => {
@@ -256,7 +288,12 @@ fn act(env: &mut Env, rng: &mut ChaCha8Rng, w: &mut World, m: &mut Model, stats:
                 m.ever_attested.insert(w.periods[i]);
             }
             bump(stats, "attest", ok);
-            format!("attest p{i} by {} hash={} qty={qty} m={method} -> {}", signer.pubkey(), hash[0], tag(ok))
+            format!(
+                "attest p{i} by {} hash={} qty={qty} m={method} -> {}",
+                signer.pubkey(),
+                hash[0],
+                tag(ok)
+            )
         }
         // Owner (or a stranger) issues credits
         66..=77 => {
@@ -267,7 +304,11 @@ fn act(env: &mut Env, rng: &mut ChaCha8Rng, w: &mut World, m: &mut Model, stats:
                 let p: MonitoringPeriod = env.account(key);
                 p.status == PeriodStatus::Attested
             });
-            let signer = if chance(rng, 80) { &w.owner } else { &w.stranger };
+            let signer = if chance(rng, 80) {
+                &w.owner
+            } else {
+                &w.stranger
+            };
             let ix = env.ix_issue_for(&signer.pubkey(), &w.project, i as u32);
             let ok = env.send(&[ix], &[signer]).is_ok();
             if ok {
@@ -311,7 +352,11 @@ fn act(env: &mut Env, rng: &mut ChaCha8Rng, w: &mut World, m: &mut Model, stats:
                 *m.retired.entry(w.periods[i]).or_default() += amount;
             }
             bump(stats, "retire", ok);
-            format!("retire p{i} by {} amount={amount} -> {}", holder.pubkey(), tag(ok))
+            format!(
+                "retire p{i} by {} amount={amount} -> {}",
+                holder.pubkey(),
+                tag(ok)
+            )
         }
         // The owner sends credits to a friend with a plain token transfer
         _ => {
@@ -362,13 +407,20 @@ fn check(env: &Env, w: &World, m: &mut Model) -> Result<(), String> {
         // REQ-34: no credits without a recorded attestation
         if mint_exists {
             if !m.ever_attested.contains(period) {
-                return Err(format!("REQ-34: period {i} has credits but was never attested"));
+                return Err(format!(
+                    "REQ-34: period {i} has credits but was never attested"
+                ));
             }
             if p.status != PeriodStatus::Issued {
-                return Err(format!("REQ-34: period {i} has credits but its status is {:?}", p.status));
+                return Err(format!(
+                    "REQ-34: period {i} has credits but its status is {:?}",
+                    p.status
+                ));
             }
             if p.approved_quantity == 0 || p.attester == Pubkey::default() {
-                return Err(format!("REQ-34: period {i} has credits but no approval is recorded"));
+                return Err(format!(
+                    "REQ-34: period {i} has credits but no approval is recorded"
+                ));
             }
         }
         if p.status == PeriodStatus::Issued && !mint_exists {
@@ -376,7 +428,9 @@ fn check(env: &Env, w: &World, m: &mut Model) -> Result<(), String> {
         }
 
         if mint_exists {
-            let issued = *m.issued.get(period).ok_or(format!("period {i}: mint exists but no issuance was recorded"))?;
+            let issued = *m.issued.get(period).ok_or(format!(
+                "period {i}: mint exists but no issuance was recorded"
+            ))?;
             let count = *m.issue_count.get(period).unwrap_or(&0);
 
             // REQ-35: issued once, and never more than the approved quantity
@@ -384,10 +438,15 @@ fn check(env: &Env, w: &World, m: &mut Model) -> Result<(), String> {
                 return Err(format!("REQ-35: period {i} was issued {count} times"));
             }
             if issued > p.approved_quantity {
-                return Err(format!("REQ-35: period {i} issued {issued}, approved {}", p.approved_quantity));
+                return Err(format!(
+                    "REQ-35: period {i} issued {issued}, approved {}",
+                    p.approved_quantity
+                ));
             }
             if env.mint_authority_is_set(&mint) {
-                return Err(format!("REQ-35: period {i} mint authority is still set after issuance"));
+                return Err(format!(
+                    "REQ-35: period {i} mint authority is still set after issuance"
+                ));
             }
 
             // REQ-37: supply equals issued minus retired through the program
@@ -407,7 +466,8 @@ fn check(env: &Env, w: &World, m: &mut Model) -> Result<(), String> {
         } else {
             false
         };
-        let locked = p.status == PeriodStatus::Issued || (p.status == PeriodStatus::Attested && attester_ok);
+        let locked =
+            p.status == PeriodStatus::Issued || (p.status == PeriodStatus::Attested && attester_ok);
         if locked {
             let now = Snap {
                 hash: p.evidence_hash,
@@ -417,7 +477,9 @@ fn check(env: &Env, w: &World, m: &mut Model) -> Result<(), String> {
             };
             match m.snapshots.get(period) {
                 Some(before) if *before != now => {
-                    return Err(format!("REQ-36: period {i} changed while locked: {before:?} -> {now:?}"));
+                    return Err(format!(
+                        "REQ-36: period {i} changed while locked: {before:?} -> {now:?}"
+                    ));
                 }
                 Some(_) => {}
                 None => {
@@ -475,18 +537,31 @@ fn fuzz_rules_req_34_to_37() {
         println!("{n:16} {ok:5} ok of {total:5}");
     }
     // The run must reach the interesting actions, or passing means nothing
-    for needed in ["commit", "attest", "issue", "retire", "revoke", "assign", "transfer"] {
-        assert!(stats.get(needed).map_or(0, |s| s.0) > 0, "fuzz never succeeded at {needed}");
+    for needed in [
+        "commit", "attest", "issue", "retire", "revoke", "assign", "transfer",
+    ] {
+        assert!(
+            stats.get(needed).map_or(0, |s| s.0) > 0,
+            "fuzz never succeeded at {needed}"
+        );
     }
 }
 
 #[test]
 fn fuzz_replay() {
     // FUZZ_SEED=123 cargo test -p verdicred --test day8_fuzz fuzz_replay -- --nocapture
-    if let Some(seed) = std::env::var("FUZZ_SEED").ok().and_then(|v| v.parse::<u64>().ok()) {
+    if let Some(seed) = std::env::var("FUZZ_SEED")
+        .ok()
+        .and_then(|v| v.parse::<u64>().ok())
+    {
         let mut env = base_env();
         let mut stats = Stats::new();
-        run_sequence(&mut env, seed, env_u64("FUZZ_STEPS", 80) as usize, &mut stats);
+        run_sequence(
+            &mut env,
+            seed,
+            env_u64("FUZZ_STEPS", 80) as usize,
+            &mut stats,
+        );
     }
 }
 

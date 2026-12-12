@@ -16,7 +16,14 @@ impl Env {
     pub fn seed_attester(&mut self, wallet: &Pubkey, authorized: bool) -> Pubkey {
         let (key, bump) =
             Pubkey::find_program_address(&[ATTESTER_SEED, wallet.as_ref()], &self.program_id);
-        self.put_account(&key, &Attester { wallet: *wallet, authorized, bump });
+        self.put_account(
+            &key,
+            &Attester {
+                wallet: *wallet,
+                authorized,
+                bump,
+            },
+        );
         key
     }
 
