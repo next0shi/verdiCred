@@ -9,3 +9,4 @@
 | A5  | REQ-45        | Unrelated mint is refused by a seeds mismatch, not NotVerdiCredMint          | Low      | Documented                                  | done     |
 | A6  | Fuzz          | Few issuances in short runs                                                  | Info     | Run 300 seeds before release                | done     |
 | A7  | Trust         | Single Admin wallet and single Attester signature                            | Info     | Declared assumptions 2, 3                   | accepted |
+| A8  | Lint          | clippy: unnecessary map_or in IX-08, bool assert in ix_09 test               | Low      | Fixed                                       | done     |
