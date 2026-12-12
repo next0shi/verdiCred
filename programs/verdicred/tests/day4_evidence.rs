@@ -4,8 +4,8 @@ use common::evidence::events;
 use common::*;
 use solana_keypair::Keypair;
 use solana_signer::Signer;
-use verdicred::state::*;
 use verdicred::instructions::commit_evidence::EvidenceReplaced;
+use verdicred::state::*;
 
 const DAY: i64 = 86_400;
 const H1: [u8; 32] = [1u8; 32];
@@ -27,7 +27,14 @@ fn setup(end_offset: i64) -> (Env, Keypair, Pubkey, Pubkey) {
     (env, owner, project, period)
 }
 
-fn commit(env: &mut Env, owner: &Keypair, project: &Pubkey, hash: [u8; 32], cid: &str, qty: u64) -> SendResult {
+fn commit(
+    env: &mut Env,
+    owner: &Keypair,
+    project: &Pubkey,
+    hash: [u8; 32],
+    cid: &str,
+    qty: u64,
+) -> SendResult {
     let ix = env.ix_commit_evidence(&owner.pubkey(), project, 0, hash, cid, qty);
     env.send(&[ix], &[owner])
 }
@@ -46,7 +53,10 @@ fn req_11_non_owner_cannot_commit() {
 #[test]
 fn req_12_commit_before_period_end_refused() {
     let (mut env, owner, project, period) = setup(DAY); // ends tomorrow
-    expect_error(commit(&mut env, &owner, &project, H1, CID, 500), "PeriodNotEnded");
+    expect_error(
+        commit(&mut env, &owner, &project, H1, CID, 500),
+        "PeriodNotEnded",
+    );
     let p: MonitoringPeriod = env.account(&period);
     assert_eq!(p.status, PeriodStatus::AwaitingEvidence);
 }
@@ -63,7 +73,10 @@ fn req_12_commit_exactly_at_period_end_allowed() {
 #[test]
 fn req_13_zero_quantity_refused() {
     let (mut env, owner, project, _period) = setup(-DAY);
-    expect_error(commit(&mut env, &owner, &project, H1, CID, 0), "ZeroQuantity");
+    expect_error(
+        commit(&mut env, &owner, &project, H1, CID, 0),
+        "ZeroQuantity",
+    );
 }
 
 #[test]
@@ -76,7 +89,10 @@ fn req_48_empty_cid_refused() {
 fn req_49_cid_longer_than_64_refused() {
     let (mut env, owner, project, _period) = setup(-DAY);
     let long = "a".repeat(65);
-    expect_error(commit(&mut env, &owner, &project, H1, &long, 500), "CidTooLong");
+    expect_error(
+        commit(&mut env, &owner, &project, H1, &long, 500),
+        "CidTooLong",
+    );
 }
 
 #[test]

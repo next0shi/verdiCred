@@ -18,7 +18,13 @@ fn setup() -> (Env, Keypair, anchor_lang::prelude::Pubkey) {
     (env, owner, project)
 }
 
-fn register_period(env: &mut Env, owner: &Keypair, project: &anchor_lang::prelude::Pubkey, start: i64, end: i64) {
+fn register_period(
+    env: &mut Env,
+    owner: &Keypair,
+    project: &anchor_lang::prelude::Pubkey,
+    start: i64,
+    end: i64,
+) {
     let ix = env.ix_register_period(&owner.pubkey(), project, start, end);
     env.send(&[ix], &[owner]).unwrap();
 }

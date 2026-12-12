@@ -1,4 +1,6 @@
-use anchor_lang::{prelude::Pubkey, AnchorDeserialize, Discriminator, InstructionData, ToAccountMetas};
+use anchor_lang::{
+    prelude::Pubkey, AnchorDeserialize, Discriminator, InstructionData, ToAccountMetas,
+};
 use base64::{engine::general_purpose::STANDARD, Engine};
 use solana_instruction::Instruction;
 use verdicred::state::{MonitoringPeriod, PeriodStatus};
@@ -23,7 +25,15 @@ impl Env {
         } else {
             None
         };
-        self.ix_commit_evidence_with(signer, project, index, evidence_hash, ipfs_cid, proposed_quantity, prev)
+        self.ix_commit_evidence_with(
+            signer,
+            project,
+            index,
+            evidence_hash,
+            ipfs_cid,
+            proposed_quantity,
+            prev,
+        )
     }
 
     pub fn ix_commit_evidence_with(

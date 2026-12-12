@@ -42,7 +42,11 @@ impl Env {
         svm.airdrop(&admin.pubkey(), 100_000_000_000).unwrap();
         deploy_upgradeable_program(&mut svm, &admin, &program_kp, &bytes).unwrap();
 
-        let mut env = Env { svm, admin, program_id: program_kp.pubkey() };
+        let mut env = Env {
+            svm,
+            admin,
+            program_id: program_kp.pubkey(),
+        };
         env.set_time(BASE_TIME);
         env
     }
@@ -91,7 +95,13 @@ impl Env {
         self.svm
             .set_account(
                 *key,
-                Account { lamports, data, owner: self.program_id, executable: false, rent_epoch: 0 },
+                Account {
+                    lamports,
+                    data,
+                    owner: self.program_id,
+                    executable: false,
+                    rent_epoch: 0,
+                },
             )
             .unwrap();
     }

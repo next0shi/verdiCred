@@ -61,17 +61,27 @@ pub fn setup() -> Fx {
     env.send(&[ix], &[&owner]).unwrap();
 
     let period = env.period_pda(&project, 0);
-    Fx { env, owner, a, project, period }
+    Fx {
+        env,
+        owner,
+        a,
+        project,
+        period,
+    }
 }
 
 pub fn attest(fx: &mut Fx, signer: &Keypair, hash: [u8; 32], qty: u64, method: u32) -> SendResult {
-    let ix = fx.env.ix_attest(&signer.pubkey(), &fx.project, 0, hash, qty, method);
+    let ix = fx
+        .env
+        .ix_attest(&signer.pubkey(), &fx.project, 0, hash, qty, method);
     fx.env.send(&[ix], &[signer])
 }
 
 pub fn commit(fx: &mut Fx, hash: [u8; 32], qty: u64) -> SendResult {
     let owner = fx.owner.insecure_clone();
-    let ix = fx.env.ix_commit_evidence(&owner.pubkey(), &fx.project, 0, hash, CID, qty);
+    let ix = fx
+        .env
+        .ix_commit_evidence(&owner.pubkey(), &fx.project, 0, hash, CID, qty);
     fx.env.send(&[ix], &[&owner])
 }
 

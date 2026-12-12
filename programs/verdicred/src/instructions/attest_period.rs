@@ -45,8 +45,14 @@ pub fn attest_period_handler(
     let project = &ctx.accounts.project;
     let wallet = ctx.accounts.attester_wallet.key();
 
-    require!(project.assigned_attester != Pubkey::default(), VerdiError::NoAssignedAttester);
-    require!(project.assigned_attester == wallet, VerdiError::NotAssignedAttester);
+    require!(
+        project.assigned_attester != Pubkey::default(),
+        VerdiError::NoAssignedAttester
+    );
+    require!(
+        project.assigned_attester == wallet,
+        VerdiError::NotAssignedAttester
+    );
 
     let period = &mut ctx.accounts.period;
     match period.status {
@@ -60,9 +66,18 @@ pub fn attest_period_handler(
         PeriodStatus::AwaitingAttestation => {}
     }
 
-    require!(approved_hash == period.evidence_hash, VerdiError::EvidenceHashMismatch);
-    require!(approved_quantity == period.proposed_quantity, VerdiError::QuantityMismatch);
-    require!(approved_methodology == project.methodology_id, VerdiError::MethodologyMismatch);
+    require!(
+        approved_hash == period.evidence_hash,
+        VerdiError::EvidenceHashMismatch
+    );
+    require!(
+        approved_quantity == period.proposed_quantity,
+        VerdiError::QuantityMismatch
+    );
+    require!(
+        approved_methodology == project.methodology_id,
+        VerdiError::MethodologyMismatch
+    );
 
     period.approved_quantity = approved_quantity;
     period.attester = wallet;

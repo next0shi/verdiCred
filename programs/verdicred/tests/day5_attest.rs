@@ -15,7 +15,10 @@ fn req_18_revoked_attester_cannot_attest() {
     let mut fx = setup();
     let a = fx.a.insecure_clone();
     revoke(&mut fx.env, &a.pubkey());
-    expect_error(attest(&mut fx, &a, H1, QTY, METHOD), "NotAuthorizedAttester");
+    expect_error(
+        attest(&mut fx, &a, H1, QTY, METHOD),
+        "NotAuthorizedAttester",
+    );
     assert_eq!(period(&fx).status, PeriodStatus::AwaitingAttestation);
 }
 
@@ -41,8 +44,16 @@ fn req_58_project_without_assigned_attester_refused() {
     let mut fx = setup();
     let a = fx.a.insecure_clone();
     let owner2 = Keypair::new();
-    let project2 = fx.env.seed_project(&owner2.pubkey(), 2, METHOD, Pubkey::default());
-    fx.env.seed_period(&project2, 0, BASE_TIME - 100 * DAY, BASE_TIME - DAY, PeriodStatus::AwaitingAttestation);
+    let project2 = fx
+        .env
+        .seed_project(&owner2.pubkey(), 2, METHOD, Pubkey::default());
+    fx.env.seed_period(
+        &project2,
+        0,
+        BASE_TIME - 100 * DAY,
+        BASE_TIME - DAY,
+        PeriodStatus::AwaitingAttestation,
+    );
     let ix = fx.env.ix_attest(&a.pubkey(), &project2, 0, H1, QTY, METHOD);
     expect_error(fx.env.send(&[ix], &[&a]), "NoAssignedAttester");
 }
@@ -53,9 +64,13 @@ fn req_20_period_without_evidence_refused() {
     let a = fx.a.insecure_clone();
     let owner = fx.owner.insecure_clone();
     let end0 = BASE_TIME - DAY;
-    let ix = fx.env.ix_register_period(&owner.pubkey(), &fx.project, end0, end0 + 90 * DAY);
+    let ix = fx
+        .env
+        .ix_register_period(&owner.pubkey(), &fx.project, end0, end0 + 90 * DAY);
     fx.env.send(&[ix], &[&owner]).unwrap(); // period 1, no evidence
-    let ix = fx.env.ix_attest(&a.pubkey(), &fx.project, 1, H1, QTY, METHOD);
+    let ix = fx
+        .env
+        .ix_attest(&a.pubkey(), &fx.project, 1, H1, QTY, METHOD);
     expect_error(fx.env.send(&[ix], &[&a]), "NoEvidenceCommitted");
 }
 
@@ -71,7 +86,10 @@ fn req_21_wrong_evidence_hash_refused() {
 fn req_47_wrong_quantity_refused() {
     let mut fx = setup();
     let a = fx.a.insecure_clone();
-    expect_error(attest(&mut fx, &a, H1, QTY + 100, METHOD), "QuantityMismatch");
+    expect_error(
+        attest(&mut fx, &a, H1, QTY + 100, METHOD),
+        "QuantityMismatch",
+    );
     assert_eq!(period(&fx).status, PeriodStatus::AwaitingAttestation);
 }
 
@@ -79,7 +97,10 @@ fn req_47_wrong_quantity_refused() {
 fn req_60_wrong_methodology_refused() {
     let mut fx = setup();
     let a = fx.a.insecure_clone();
-    expect_error(attest(&mut fx, &a, H1, QTY, METHOD + 1), "MethodologyMismatch");
+    expect_error(
+        attest(&mut fx, &a, H1, QTY, METHOD + 1),
+        "MethodologyMismatch",
+    );
     assert_eq!(period(&fx).status, PeriodStatus::AwaitingAttestation);
 }
 
@@ -128,7 +149,9 @@ fn req_22_reattestation_without_previous_attester_account_refused() {
     revoke(&mut fx.env, &a.pubkey());
     let b = new_attester(&mut fx.env);
     assign(&mut fx.env, &fx.project, &b.pubkey()).unwrap();
-    let ix = fx.env.ix_attest_with(&b.pubkey(), &fx.project, 0, H1, QTY, METHOD, None);
+    let ix = fx
+        .env
+        .ix_attest_with(&b.pubkey(), &fx.project, 0, H1, QTY, METHOD, None);
     expect_error(fx.env.send(&[ix], &[&b]), "AlreadyAttested");
     assert_eq!(period(&fx).attester, a.pubkey());
 }

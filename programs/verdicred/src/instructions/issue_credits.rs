@@ -69,7 +69,10 @@ pub struct IssueCredits<'info> {
 pub fn issue_credits_handler(ctx: Context<IssueCredits>) -> Result<()> {
     // The Attester who approved this period must still be authorized (REQ-38).
     require!(
-        ctx.accounts.attester.as_ref().map_or(false, |a| a.authorized),
+        ctx.accounts
+            .attester
+            .as_ref()
+            .map_or(false, |a| a.authorized),
         VerdiError::AttesterNoLongerAuthorized
     );
 

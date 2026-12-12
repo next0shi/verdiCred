@@ -114,7 +114,9 @@ fn req_38_revoked_attester_cannot_issue() {
 fn req_38_omitting_the_attester_record_is_refused() {
     let mut fx = attested();
     let owner = fx.owner.insecure_clone();
-    let ix = fx.env.ix_issue_for_with(&owner.pubkey(), &fx.project, 0, None);
+    let ix = fx
+        .env
+        .ix_issue_for_with(&owner.pubkey(), &fx.project, 0, None);
     expect_error(fx.env.send(&[ix], &[&owner]), "AttesterNoLongerAuthorized");
     assert!(fx.env.svm.get_account(&mint_of(&fx)).is_none());
 }

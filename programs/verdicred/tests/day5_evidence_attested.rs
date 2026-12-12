@@ -1,6 +1,6 @@
 mod common;
-use anchor_lang::prelude::Pubkey;
 use crate::evidence::events;
+use anchor_lang::prelude::Pubkey;
 use common::flow::*;
 use common::*;
 use solana_signer::Signer;

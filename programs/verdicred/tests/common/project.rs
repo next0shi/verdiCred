@@ -37,7 +37,11 @@ impl Env {
                 system_program: system_program::ID,
             }
             .to_account_metas(None),
-            data: verdicred::instruction::RegisterProject { project_id, methodology_id }.data(),
+            data: verdicred::instruction::RegisterProject {
+                project_id,
+                methodology_id,
+            }
+            .data(),
         }
     }
 
