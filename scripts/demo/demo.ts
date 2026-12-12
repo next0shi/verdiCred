@@ -187,6 +187,7 @@ async function main() {
         config: configPda,
         project,
         attester: attesterPda(attester.publicKey),
+        currentAttester: null,
       })
       .rpc(),
   );
@@ -214,7 +215,12 @@ async function main() {
   await step("IX-06 commit_evidence (hash + CID + quantity)", () =>
     program.methods
       .commitEvidence(Array.from(hash), cid, new BN(quantity))
-      .accountsPartial({ owner: owner.publicKey, project, period })
+      .accountsPartial({
+        owner: owner.publicKey,
+        project,
+        period,
+        previousAttester: null,
+      })
       .signers([owner])
       .rpc(),
   );
@@ -230,6 +236,7 @@ async function main() {
         config: configPda,
         project,
         period,
+        attester: null,
         creditMint: mint,
         ownerCreditAta: ownerAta,
         tokenProgram: TOKEN_2022_PROGRAM_ID,
@@ -256,6 +263,7 @@ async function main() {
         attester: attesterPda(attester.publicKey),
         project,
         period,
+        previousAttester: null,
       })
       .signers([attester])
       .rpc(),
