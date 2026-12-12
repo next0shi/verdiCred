@@ -17,3 +17,6 @@ wallet = "~/.config/solana/verdicred-admin.json"
 test = "cargo test"
 
 [hooks]
+
+[programs.devnet]
+verdicred = "7NyVafDX4v2jdpznKeTqZykjfoPM2C2WSY9Ha9A9wRdL"
