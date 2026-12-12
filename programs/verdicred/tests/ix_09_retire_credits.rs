@@ -111,14 +111,13 @@ fn req_29_another_wallet_cannot_retire_holder_tokens() {
     expect_error(f.env.send(&[ix], &[&attacker]), "NotTokenOwner");
 
     let ata: TokenAccount = get_spl_account(&f.env.svm, &f.ata).unwrap();
+
     assert_eq!(ata.amount, 100);
-    assert_eq!(
-        f.env
-            .svm
-            .get_account(&f.env.retirement_pda(&f.mint, &f.owner.pubkey(), 0))
-            .is_none(),
-        true
-    );
+    assert!(f
+        .env
+        .svm
+        .get_account(&f.env.retirement_pda(&f.mint, &f.owner.pubkey(), 0))
+        .is_none());
 }
 
 #[test]

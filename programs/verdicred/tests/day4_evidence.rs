@@ -1,3 +1,5 @@
+#![allow(clippy::result_large_err)]
+
 mod common;
 use anchor_lang::prelude::Pubkey;
 use common::evidence::events;
