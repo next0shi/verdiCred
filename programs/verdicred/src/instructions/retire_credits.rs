@@ -20,6 +20,7 @@ pub struct RetireCredits<'info> {
     pub period: Account<'info, MonitoringPeriod>,
 
     #[account(
+        mut,
         seeds = [CREDIT_MINT_SEED, period.key().as_ref()],
         bump,
         constraint = credit_mint.to_account_info().owner == &anchor_spl::token_2022::ID @ VerdiError::NotVerdiCredMint,

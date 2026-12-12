@@ -85,6 +85,6 @@ pub fn attested() -> Fx {
 
 pub fn issue(fx: &mut Fx) -> SendResult {
     let owner = fx.owner.insecure_clone();
-    let ix = fx.env.ix_issue(&owner.pubkey(), &fx.project, 0);
+    let ix = fx.env.ix_issue_for(&owner.pubkey(), &fx.project, 0);
     fx.env.send(&[ix], &[&owner])
 }
