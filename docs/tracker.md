@@ -35,10 +35,10 @@
 | REQ-31 | 7   | IX-09 | req_31_retire_creates_a_permanent_record (plus retirement_id_cannot_be_reused)                                                                       | done    |
 | REQ-32 | 7   | IX-09 | req_32_retire_more_than_balance_refused                                                                                                              | done    |
 | REQ-33 | 7   | IX-09 | req_33_retire_zero_refused                                                                                                                           | done    |
-| REQ-34 | 8   | rule  |                                                                                                                                                      | todo    |
-| REQ-35 | 8   | rule  |                                                                                                                                                      | todo    |
-| REQ-36 | 8   | rule  |                                                                                                                                                      | todo    |
-| REQ-37 | 8   | rule  |                                                                                                                                                      | todo    |
+| REQ-34 | 8   | rule  | fuzz_rules_req_34_to_37                                                                                                                              | done    |
+| REQ-35 | 8   | rule  | fuzz_rules_req_34_to_37                                                                                                                              | done    |
+| REQ-36 | 8   | rule  | fuzz_rules_req_34_to_37                                                                                                                              | done    |
+| REQ-37 | 8   | rule  | fuzz_rules_req_34_to_37                                                                                                                              | done    |
 | REQ-38 | 6   | IX-08 | req_38_revoked_attester_cannot_issue (plus omitted-record test)                                                                                      | done    |
 | REQ-39 | 6   | IX-07 | req_39_attestation_after_issuance_refused                                                                                                            | done    |
 | REQ-40 | 1   | IX-01 | req_40_non_authority_cannot_initialize, req_40_upgrade_authority_can_initialize                                                                      | done    |
