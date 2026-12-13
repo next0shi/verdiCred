@@ -182,6 +182,11 @@ docs/                          tracker, audit log, change log, Devnet run, speci
 | REQ-59 | 3   | IX-04 | req_59_register_project_records_methodology                                                                                                          | done    |
 | REQ-60 | 5   | IX-07 | req_60_wrong_methodology_refused                                                                                                                     | done    |
 
+
+[Link to all tests passed.webm](https://github.com/user-attachments/assets/d62a09cf-d54f-4307-8d48-ca97791aa976)
+
+<img width="1366" height="768" alt="deployed-devnet" src="https://github.com/user-attachments/assets/57114335-e379-4e61-bdd6-e971822c0d02" />
+
 ## Team 19 Capstone Assignment.
 
 Khalid, Tejas and Wayan.
