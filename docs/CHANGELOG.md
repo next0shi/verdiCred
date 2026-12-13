@@ -12,6 +12,7 @@
 - Day 8: fuzz runner, REQ-34 to 37
 - Day 9: audit, attack tests, tracker script
 - Day 10: Devnet deployment, TypeScript demo script, `docs/devnet-demo.md` with explorer links
+- Day 11: README, specification export, as-built notes, repository cleanup
 
 ## Differences from the spec
 
