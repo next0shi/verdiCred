@@ -13,6 +13,7 @@
 - Day 9: audit, attack tests, tracker script
 - Day 10: Devnet deployment, TypeScript demo script, `docs/devnet-demo.md` with explorer links
 - Day 11: README, specification export, as-built notes, repository cleanup
+- Day 12: clean-clone check, deployed binary verified against main, final Devnet run, v1.0.0 tag
 
 ## Differences from the spec
 
