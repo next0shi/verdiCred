@@ -5,7 +5,7 @@ A Solana program that guarantees a carbon credit cannot exist without an indepen
 VerdiCred is a ClimateTech platform that links monitoring evidence to a verifiable carbon-credit lifecycle. This repository is its on-chain core, built with Anchor 1.2.2 and Token-2022.
 
 - Specification: `docs/VerdiCred-spec.pdf`
-- Devnet program: `7NyVafDX4v2jdpznKeTqZykjfoPM2C2WSY9Ha9A9wRdL`
+- Devnet program: `7NyVafDX4v2jdpznKeTqZykjfoPM2C2WSY9Ha9A9wRdL` https://explorer.solana.com/address/7NyVafDX4v2jdpznKeTqZykjfoPM2C2WSY9Ha9A9wRdL?cluster=devnet
 - Demo video: <DEMO_VIDEO_URL>
 - Devnet run with explorer links: `docs/devnet-demo.md`
 
