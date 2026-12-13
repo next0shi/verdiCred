@@ -1,5 +1,3 @@
-// Owner: Wayan. Env helpers for IX-04 and IX-05 go here
-// (project_pda, period_pda, ix_register_project, ix_register_period).
 use anchor_lang::{prelude::Pubkey, system_program, InstructionData, ToAccountMetas};
 use solana_instruction::Instruction;
 use verdicred::{constants::*, state::Project};

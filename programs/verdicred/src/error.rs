@@ -41,6 +41,4 @@ pub enum VerdiError {
     ZeroAmount,
     NotVerdiCredMint,
 
-    // Stubs only. Remove when every instruction is implemented.
-    NotImplemented,
 }

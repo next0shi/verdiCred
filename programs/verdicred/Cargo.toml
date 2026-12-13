@@ -43,3 +43,6 @@ base64 = "0.23.1"
 
 [lints.rust]
 unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_os, values("solana"))'] }
+
+[lints.clippy]
+result_large_err = "allow"
